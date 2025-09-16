@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Attractive Registration Form</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #74ebd5 0%, #ACB6E5 100%);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      height: 100vh;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .container {
+      background: rgb(212, 212, 209);
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      max-width: 500px;
+      width: 100%;
+    }
+
+    .container h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+    }
+
+    label {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    input {
+      padding: 10px;
+      margin-top: 5px;
+      border: 2px solid #ccc;
+      border-radius: 8px;
+      transition: border-color 0.3s ease;
+    }
+
+    input:focus {
+      border-color: #74ebd5;
+      outline: none;
+    }
+
+    .error {
+      color: red;
+      font-size: 0.9em;
+      margin-top: 5px;
+      display: none;
+    }
+
+    .btn {
+      background: #74ebd5;
+      border: none;
+      padding: 12px;
+      margin-top: 20px;
+      color: white;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .btn:hover {
+      background: #4dc0b5;
+    }
+
+    .success-message {
+      text-align: center;
+      color: green;
+      margin-top: 20px;
+      font-weight: bold;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Register Now</h2>
+    <form id="registrationForm">
+      <label for="fullname">Full Name</label>
+      <input type="text" id="fullname" name="fullname" required>
+      <div class="error" id="fullnameError">Please enter your full name.</div>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" required>
+      <div class="error" id="emailError">Enter a valid email address.</div>
+
+      <label for="username">Username</label>
+      <input type="text" id="username" name="username" required>
+      <div class="error" id="usernameError">Username must be at least 4 characters.</div>
+
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" required>
+      <div class="error" id="passwordError">Password must be at least 6 characters.</div>
+
+      <label for="confirmPassword">Confirm Password</label>
+      <input type="password" id="confirmPassword" name="confirmPassword" required>
+      <div class="error" id="confirmPasswordError">Passwords do not match.</div>
+
+      <label for="phone">Phone Number</label>
+      <input type="tel" id="phone" name="phone" required>
+      <div class="error" id="phoneError">Enter a valid phone number.</div>
+
+      <label for="dob">Date of Birth</label>
+      <input type="date" id="dob" name="dob" required>
+      <div class="error" id="dobError">Please select your birth date.</div>
+
+      <label for="address">Address</label>
+      <input type="text" id="address" name="address" required>
+      <div class="error" id="addressError">Address is required.</div>
+
+      <button type="submit" class="btn">Register</button>
+    </form>
+    <div class="success-message" id="successMessage">Registration Successful!</div>
+  </div>
+
+  <script>
+    const form = document.getElementById('registrationForm');
+    const successMessage = document.getElementById('successMessage');
+
+    const fields = {
+      fullname: {
+        el: document.getElementById('fullname'),
+        error: document.getElementById('fullnameError'),
+        validate: val => val.trim() !== ''
+      },
+      email: {
+        el: document.getElementById('email'),
+        error: document.getElementById('emailError'),
+        validate: val => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val)
+      },
+      username: {
+        el: document.getElementById('username'),
+        error: document.getElementById('usernameError'),
+        validate: val => val.length >= 4
+      },
+      password: {
+        el: document.getElementById('password'),
+        error: document.getElementById('passwordError'),
+        validate: val => val.length >= 6
+      },
+      confirmPassword: {
+        el: document.getElementById('confirmPassword'),
+        error: document.getElementById('confirmPasswordError'),
+        validate: () => fields.password.el.value === fields.confirmPassword.el.value
+      },
+      phone: {
+        el: document.getElementById('phone'),
+        error: document.getElementById('phoneError'),
+        validate: val => /^[0-9]{10,15}$/.test(val)
+      },
+      dob: {
+        el: document.getElementById('dob'),
+        error: document.getElementById('dobError'),
+        validate: val => !!val
+      },
+      address: {
+        el: document.getElementById('address'),
+        error: document.getElementById('addressError'),
+        validate: val => val.trim() !== ''
+      }
+    };
+
+    // Input event listener for real-time validation
+    Object.values(fields).forEach(({ el, error, validate }) => {
+      el.addEventListener('input', () => {
+        if (validate(el.value)) {
+          error.style.display = 'none';
+        } else {
+          error.style.display = 'block';
+        }
+      });
+    });
+
+    // Submit event handler
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      let allValid = true;
+
+      Object.values(fields).forEach(({ el, error, validate }) => {
+        if (!validate(el.value)) {
+          error.style.display = 'block';
+          allValid = false;
+        } else {
+          error.style.display = 'none';
+        }
+      });
+
+      if (allValid) {
+        successMessage.style.display = 'block';
+        form.reset();
+        setTimeout(() => successMessage.style.display = 'none', 3000);
+      }
+    });
+
+    // Click event example: Logging a click on the form container
+    document.querySelector('.container').addEventListener('click', () => {
+      console.log('Container clicked');
+    });
+  </script>
+</body>
+</html>
